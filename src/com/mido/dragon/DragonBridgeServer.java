@@ -379,7 +379,7 @@ public class DragonBridgeServer {
     }
 
 
-    // ===== MCP server (v0.32): Streamable HTTP POST /mcp + legacy SSE GET /sse, POST /message =====
+    // ===== MCP server (v0.33): Streamable HTTP POST /mcp + legacy SSE GET /sse, POST /message =====
     // Same allowlist as the bridge. Tools reuse bridge operations; the chat's
     // safety order + Run button gate execution on the client side.
 
@@ -419,7 +419,7 @@ public class DragonBridgeServer {
                         : "2024-11-05";
                     result = new JSONObject().put("protocolVersion", pv)
                         .put("capabilities", new JSONObject().put("tools", new JSONObject()))
-                        .put("serverInfo", new JSONObject().put("name", "dragon-android").put("version", "0.32"));
+                        .put("serverInfo", new JSONObject().put("name", "dragon-android").put("version", "0.33"));
                     break;
                 }
                 case "ping": result = new JSONObject(); break;

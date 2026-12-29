@@ -720,10 +720,54 @@ public class MainActivity extends Activity {
                 AlertDialog.Builder b = new AlertDialog.Builder(this)
                     .setTitle("⬆  Updates").setMessage(fmsg)
                     .setNegativeButton("Close", null);
-                if (fdl != null) b.setPositiveButton("Download", (d, w) ->
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(fdl))));
+                if (fdl != null) b.setPositiveButton("Download & install", (d, w) -> downloadUpdate(fdl));
                 b.show();
             });
+        }).start();
+    }
+
+
+    private void downloadUpdate(String url) {
+        if (!getPackageManager().canRequestPackageInstalls()) {
+            bubble("اسمح لـDragon بتسطيب التطبيقات الأول، وبعدين دوس تحديث تاني.", false);
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.parse("package:" + getPackageName())));
+            return;
+        }
+        bubble("بينزّل التحديث جوه Dragon…", false);
+        new Thread(() -> {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                c.setRequestProperty("User-Agent", "Dragon-Android");
+                c.setConnectTimeout(20000); c.setReadTimeout(60000);
+                int total = c.getContentLength();
+                java.io.File out = new java.io.File(getExternalFilesDir(null), "dragon-update.apk");
+                try (java.io.InputStream in = c.getInputStream();
+                     java.io.FileOutputStream fos = new java.io.FileOutputStream(out)) {
+                    byte[] buf = new byte[65536]; int n; long done = 0; int lastPct = -1;
+                    while ((n = in.read(buf)) > 0) {
+                        fos.write(buf, 0, n); done += n;
+                        if (total > 0) {
+                            int pct = (int) (done * 100 / total);
+                            if (pct >= lastPct + 25 && pct < 100) {
+                                lastPct = pct;
+                                final int fp = pct;
+                                runOnUiThread(() -> bubble("تنزيل التحديث: " + fp + "%", false));
+                            }
+                        }
+                    }
+                }
+                runOnUiThread(() -> {
+                    bubble("خلص التنزيل، أكّد التسطيب.", false);
+                    Intent i = new Intent(Intent.ACTION_VIEW);
+                    i.setDataAndType(Uri.parse("content://com.mido.dragon.apk/dragon-update.apk"),
+                        "application/vnd.android.package-archive");
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> bubble("فشل تنزيل التحديث: " + e.getMessage(), false));
+            }
         }).start();
     }
 
