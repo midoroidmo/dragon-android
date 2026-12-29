@@ -1,3 +1,12 @@
+// Dragon Android (com.mido.dragon) - Muse-like agent app on Note20, zero-cost keyless/free models.
+// Bridge server on Tailscale port 18766 (fallback 18766-18775), IP allowlist; MCP tools:
+// phone_exec/screen/screenshot/tap/swipe/key/text/notifications/info (see DragonBridgeServer.java).
+// Changelog: v0.28 42 models + Auto strongest-first; v0.29 Tailscale-interface binding fix;
+// v0.30 in-app MCP server (/mcp + /sse); v0.31 GitHub repo + in-app update check;
+// v0.32 version footer; v0.33 in-app update download & install; v0.34 update notification;
+// v0.35 header comments + CHANGELOG.md rule (every version adds a changelog line here and in
+// CHANGELOG.md so reviewers/other agents understand what changed and why - Mido, 2026-12-30).
+// NOTE: workspace copy may lag the phone/GitHub version - confirm current version before building.
 package com.mido.dragon;
 
 import android.app.Activity;

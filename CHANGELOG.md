@@ -1,0 +1,42 @@
+# Dragon Android - Changelog
+
+Rule (Mido, 2026-12-30): every version adds a changelog line in the source header
+comment and in this file, so reviewers/other agents understand what changed and why.
+Work this way from now on: update, comment, CHANGELOG.md, upload to GitHub
+(github.com/midoroidmo/dragon-android, latest release only public; older archived privately).
+
+## v0.35 (2026-12-30)
+- Header comments in MainActivity.java and DragonBridgeServer.java (what it is,
+  bridge/MCP endpoints, version history, lag warning).
+- This CHANGELOG.md added; release flow now ships it in the clean source zip and repo.
+
+## v0.34
+- Update notification: checks GitHub on app open, notifies once per new version.
+
+## v0.33
+- In-app update: Download & install inside Dragon, no browser link.
+
+## v0.32
+- Version footer in drawer/settings: "Dragon v0.32 - I love Muse".
+- Old versions moved to private archive repo; public repo keeps latest only.
+
+## v0.31
+- Public GitHub repo + GitHub Pages site; in-app "Check for updates" button.
+- Default allowlist emptied in public source.
+
+## v0.30
+- MCP server inside Dragon: Streamable HTTP /mcp + legacy SSE /sse, 9 phone_* tools,
+  same port 18766 and IP allowlist; MCP menu dialog.
+
+## v0.29
+- Bridge binds the Tailscale (tun) interface, never carrier CGNAT (A25 fix).
+
+## v0.28
+- 42 models, Auto strongest-first with fallbacks.
+
+## Earlier
+- v0.14 agent loop + tools + memory; v0.15 Spaces + WhatsApp notifications;
+  v0.16 Feed/Goals; v0.17 Arabic voice; v0.18 scrolling drawer; v0.19 nanoMuse-style UI;
+  v0.20 /live screen page; v0.21 Live screen menu row; v0.22 JarvisClaw/Free.ai/Vireonix;
+  v0.23 Flint/Nemotron VL/LLM7 + free-key providers (Groq/Gemini/OpenRouter/Cerebras/
+  Mistral/NVIDIA); v0.24-v0.27 model picker/auto/allowlist refinements.

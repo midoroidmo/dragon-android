@@ -1,3 +1,7 @@
+// Dragon Android bridge + MCP server: HTTP on Tailscale IP, exact IP allowlist.
+// Any allowed IP gets full phone shell via /exec - keep allowlist reviewed.
+// Changelog: v0.29 bind Tailscale (tun) interface, never carrier CGNAT; v0.30 MCP
+// Streamable HTTP POST /mcp + legacy SSE /sse+/message added; v0.35 header comments.
 package com.mido.dragon;
 
 import android.app.PendingIntent;
