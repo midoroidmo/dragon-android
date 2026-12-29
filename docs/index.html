@@ -1,18 +1,71 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dragon Android 🐉</title>
-<style>body{font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:24px;line-height:1.8}
-main{max-width:760px;margin:auto}h1{font-size:2.2em}a{color:#58a6ff}
-.btn{display:inline-block;background:#238636;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-size:1.15em;font-weight:bold}
-table{width:100%;border-collapse:collapse;margin-top:16px}td{border-bottom:1px solid #30363d;padding:8px}
-.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:18px;margin:18px 0}</style></head>
-<body><div id="gate" style="max-width:380px;margin:12vh auto;text-align:center">
-<h1>🐉 Dragon Android</h1>
-<p>اكتب الكود عشان تفتح الصفحة</p>
-<input id="code" type="password" inputmode="numeric" placeholder="الكود" style="width:100%;padding:14px;font-size:1.2em;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e6edf3;text-align:center;box-sizing:border-box">
-<p><button id="open" class="btn" style="border:0;cursor:pointer;width:100%">فتح</button></p>
-<p id="err" style="color:#f85149"></p></div>
+<title>Dragon Android 🐉 — مساعدك الشخصي على أندرويد</title>
+<meta name="description" content="Dragon Android: مساعد ذكاء اصطناعي شخصي على أندرويد، مع جسر تحكم في الجهاز عبر Tailscale وسيرفر MCP مدمج.">
+<style>
+:root{--bg:#070b14;--bg2:#0d1424;--card:#101a2e;--line:#1e2c47;--txt:#e8eef9;--mut:#93a4c3;--acc:#4f8cff;--acc2:#8b5cf6;--grn:#22c55e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#1b2f5e 0,transparent 60%),radial-gradient(700px 400px at 0 20%,#2a1650 0,transparent 55%),var(--bg);color:var(--txt);line-height:1.9}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,11,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--txt)}
+nav .links{margin-inline-start:auto;display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mut);font-size:.95rem}nav .links a:hover{color:var(--txt);text-decoration:none}
+.hero{text-align:center;padding:84px 20px 56px}
+.hero .dragon{font-size:5rem;line-height:1;filter:drop-shadow(0 12px 32px rgba(79,140,255,.45))}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);margin:.2em 0 .1em;background:linear-gradient(90deg,#7db4ff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--mut);max-width:680px;margin:0 auto 30px}
+.btn{display:inline-block;padding:14px 34px;border-radius:14px;font-weight:700;font-size:1.1rem;margin:6px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-main{background:linear-gradient(90deg,var(--grn),#16a34a);color:#fff;box-shadow:0 10px 30px rgba(34,197,94,.35)}
+.btn-ghost{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+.badges{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.badge{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 16px;font-size:.9rem}
+.badge b{color:var(--txt)}
+section{padding:44px 0}
+h2{font-size:1.9rem;text-align:center;margin:0 0 8px}
+.lead{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card .ico{font-size:2rem}
+.card h3{margin:.4em 0 .3em;font-size:1.15rem}
+.card p{color:var(--mut);margin:0;font-size:.97rem}
+code{background:#0a1120;border:1px solid var(--line);border-radius:6px;padding:1px 7px;direction:ltr;display:inline-block;font-size:.9em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:800;margin-bottom:12px}
+.step h3{margin:.2em 0}.step p{color:var(--mut);margin:0;font-size:.97rem}
+.dl{background:linear-gradient(135deg,#12264d,#241047);border:1px solid var(--line);border-radius:22px;padding:40px 28px;text-align:center}
+.dl h2{margin-bottom:6px}.dl p{color:var(--mut)}
+.log{max-width:760px;margin:auto}
+.log .row{display:flex;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.log .v{font-weight:800;color:var(--acc);min-width:64px;direction:ltr;text-align:left}
+.log .d{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;text-align:center;color:var(--mut)}
+#gate{max-width:400px;margin:14vh auto;text-align:center;padding:0 20px}
+#gate .dragon{font-size:4rem}
+#gate input{width:100%;padding:15px;font-size:1.25rem;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);text-align:center}
+#gate button{width:100%;border:0;cursor:pointer;margin-top:14px}
+#err{color:#f87171;min-height:1.6em}
+@media(max-width:640px){nav .links{display:none}.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="dragon">🐉</div>
+  <h1>Dragon Android</h1>
+  <p style="color:var(--mut)">اكتب الكود عشان تفتح الصفحة</p>
+  <input id="code" type="password" inputmode="numeric" placeholder="الكود" autocomplete="off">
+  <button id="open" class="btn btn-main">فتح</button>
+  <p id="err"></p>
+</div>
 <script>
 const HASH="b6b40d06a4213d0c0d12e2e3381e16dc58e4446cfc5a14eaf1ce52bc6c276d53";
 async function tryOpen(){
@@ -27,17 +80,98 @@ document.getElementById('open').onclick=tryOpen;
 document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen();});
 if(localStorage.getItem('dragon_gate')==='1')show();
 </script>
-<main id="content" style="display:none">
-<h1>🐉 Dragon Android</h1>
-<p>مساعد ذكاء اصطناعي شخصي على أندرويد + جسر تحكم في الجهاز (Dragon Bridge) عبر Tailscale، وسيرفر MCP مدمج بـ9 أدوات للتحكم في الموبايل.</p>
-<p><a class="btn" href="https://github.com/midoroidmo/dragon-android/releases/latest">⬇️ تنزيل أحدث نسخة</a></p>
-<div class="card"><b>المميزات</b><ul>
-<li>شات بنماذج مجانية من غير مفاتيح + اختيار Auto تلقائي</li>
-<li>Dragon Bridge: شاشة، لمس، سحب، كتابة، سكرين شوت، إشعارات، تنفيذ أوامر — بقائمة مسموحين بس</li>
-<li>MCP مدمج: ‎/mcp‎ و‎/sse‎ على نفس البورت 18766</li>
-<li>زرار «Check for updates» جوه التطبيق بيجيب أحدث نسخة من هنا</li></ul></div>
-<h2>أحدث نسخة</h2>
-<table><tr><td>v0.35</td><td><a href="https://github.com/midoroidmo/dragon-android/releases/download/v0.35/dragon-v0.35.apk">APK</a> · <a href="https://github.com/midoroidmo/dragon-android/releases/download/v0.35/dragon-android-source-v0.35-clean.zip">السورس</a></td></tr></table>
-<p>النسخ القديمة محفوظة في أرشيف خاص بصاحب المشروع.</p>
-<p>السورس والريبو: <a href="https://github.com/midoroidmo/dragon-android">github.com/midoroidmo/dragon-android</a></p>
-</main></body></html>
+
+<div id="content" style="display:none">
+<nav><div class="wrap">
+  <span class="logo">🐉 Dragon</span>
+  <span class="links">
+    <a href="#features">المميزات</a><a href="#how">بيشتغل إزاي</a>
+    <a href="#security">الأمان</a><a href="#changelog">التحديثات</a>
+    <a href="https://github.com/midoroidmo/dragon-android">GitHub</a>
+  </span>
+</div></nav>
+
+<header class="hero">
+  <div class="dragon">🐉</div>
+  <h1>Dragon Android</h1>
+  <p class="sub">مساعد ذكاء اصطناعي شخصي على موبايلك، وجسر تحكم كامل في الجهاز لأي Agent تثق فيه — عبر شبكتك الخاصة Tailscale بس.</p>
+  <a class="btn btn-main" href="https://github.com/midoroidmo/dragon-android/releases/latest">⬇️ تنزيل أحدث نسخة</a>
+  <a class="btn btn-ghost" href="https://github.com/midoroidmo/dragon-android">السورس على GitHub</a>
+  <div class="badges">
+    <span class="badge">أحدث نسخة <b>v0.35</b></span>
+    <span class="badge"><b>42</b> نموذج مجاني</span>
+    <span class="badge">MCP مدمج <b>9 أدوات</b></span>
+    <span class="badge">مفتوح المصدر</span>
+  </div>
+</header>
+
+<section id="features"><div class="wrap">
+  <h2>المميزات</h2>
+  <p class="lead">كل اللي تحتاجه في تطبيق واحد خفيف، من غير حسابات ومن غير مفاتيح.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🤖</div><h3>شات بنماذج مجانية</h3>
+      <p>42 نموذج من غير API key، ووضع <b>Auto</b> بيختار الأقوى تلقائيًا وينقل لبديل لو واحد وقع.</p></div>
+    <div class="card"><div class="ico">🌉</div><h3>Dragon Bridge</h3>
+      <p>سيرفر تحكم على بورت <code>18766</code>: قراءة الشاشة، لمس، سحب، كتابة، سكرين شوت، إشعارات، وتنفيذ أوامر Shell وTermux.</p></div>
+    <div class="card"><div class="ico">🔌</div><h3>MCP مدمج</h3>
+      <p>سيرفر MCP جوه التطبيق نفسه: <code>/mcp</code> و<code>/sse</code> بـ9 أدوات <code>phone_*</code>، على نفس البورت وقائمة المسموحين.</p></div>
+    <div class="card"><div class="ico">⬆️</div><h3>تحديث من جوه التطبيق</h3>
+      <p>زرار «Check for updates» بينزّل ويسطّب النسخة الجديدة من GitHub من غير متصفح، وإشعار بيوصلك أول ما تنزل نسخة.</p></div>
+    <div class="card"><div class="ico">🎙️</div><h3>صوت عربي</h3>
+      <p>ردود صوتية بالعربي، وإشعارات واتساب، ومساحات وFeed وGoals — واجهة داكنة وفاتحة.</p></div>
+    <div class="card"><div class="ico">📺</div><h3>شاشة لايف</h3>
+      <p>صفحة <code>/live</code> بتعرض شاشة الموبايل مباشرة لأي جهاز مسموح على شبكتك.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>بيشتغل إزاي؟</h2>
+  <p class="lead">ثلاث خطوات والموبايل بقى تحت تحكم الـAgent بتاعك.</p>
+  <div class="steps">
+    <div class="step"><h3>سطّب Dragon</h3><p>نزّل الـAPK وسلّمه تحديث فوق أي نسخة قديمة — بياناتك والمسموحين محفوظين لأن التوقيع ثابت.</p></div>
+    <div class="step"><h3>فعّل الصلاحيات</h3><p>شغّل خدمة Accessibility وقراءة الإشعارات، ووصّل الموبايل بشبكة Tailscale بتاعتك.</p></div>
+    <div class="step"><h3>ضيف الـAgent</h3><p>حط عنوان الـIP بتاع الـAgent في قائمة المسموحين جوه Dragon، وبس — يقدر يتحكم في الموبايل من أي مكان.</p></div>
+  </div>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <h2>الأمان أولًا 🔐</h2>
+  <p class="lead">مفيش سيرفر وسيط، ومفيش وصول من الإنترنت العام.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🛡️</div><h3>قائمة مسموحين بس</h3>
+      <p>الـBridge بيرد على عناوين IP أنت ضايفها بنفسك على موبايلك. القائمة بتتخزن على الجهاز، مش في التطبيق ولا السورس.</p></div>
+    <div class="card"><div class="ico">🔗</div><h3>Tailscale فقط</h3>
+      <p>السيرفر بيربط نفسه بواجهة Tailscale نفسها، مش بعنوان بيانات الموبايل، فمفيش تعرّض بره شبكتك الخاصة.</p></div>
+    <div class="card"><div class="ico">👀</div><h3>سورس مفتوح</h3>
+      <p>كل نسخة منشورة بسورسها النضيف وسجل تغييراتها، تقدر تراجع كل سطر قبل ما تسطّب.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="dl">
+  <h2>جاهز تجرّب؟ 🐉</h2>
+  <p>أحدث نسخة <b>v0.35</b> — APK + سورس نضيف، والنسخ القديمة محفوظة في أرشيف خاص.</p>
+  <a class="btn btn-main" href="https://github.com/midoroidmo/dragon-android/releases/download/v0.35/dragon-v0.35.apk">⬇️ تنزيل APK v0.35</a>
+  <a class="btn btn-ghost" href="https://github.com/midoroidmo/dragon-android/releases/download/v0.35/dragon-android-source-v0.35-clean.zip">تنزيل السورس</a>
+</div></div></section>
+
+<section id="changelog"><div class="wrap">
+  <h2>آخر التحديثات</h2>
+  <p class="lead">كل نسخة بسطر واضح: إيه اتغيّر وليه.</p>
+  <div class="log">
+    <div class="row"><span class="v">v0.35</span><span class="d">كومنتات توثيق في السورس + ملف CHANGELOG.md، وطريقة إصدار ثابتة: تحديث، توثيق، رفع على GitHub.</span></div>
+    <div class="row"><span class="v">v0.34</span><span class="d">إشعار «تحديث متاح» أول ما تنزل نسخة جديدة، مرة واحدة لكل نسخة.</span></div>
+    <div class="row"><span class="v">v0.33</span><span class="d">التحديث بقى جوه التطبيق: تنزيل وتسطيب من غير ما يحوّلك على لينك.</span></div>
+    <div class="row"><span class="v">v0.32</span><span class="d">رقم الإصدار تحت القائمة والإعدادات، والنسخ القديمة اتنقلت لأرشيف خاص.</span></div>
+    <div class="row"><span class="v">v0.31</span><span class="d">الريبو العام والموقع ده، وزرار «Check for updates» جوه التطبيق.</span></div>
+    <div class="row"><span class="v">v0.30</span><span class="d">سيرفر MCP مدمج بـ9 أدوات تحكم في الموبايل.</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>🐉 <b>Dragon Android</b> — مشروع شخصي من <a href="https://github.com/midoroidmo">Leap</a></p>
+  <p><a href="https://github.com/midoroidmo/dragon-android">github.com/midoroidmo/dragon-android</a></p>
+  <p>I 💕 Muse</p>
+</div></footer>
+</div>
+</body>
+</html>
