@@ -377,6 +377,15 @@ public class MainActivity extends Activity {
             bubble("الرد الصوتي " + (voiceReply ? "اشتغل 🔊" : "اتقفل"), false);
         }));
         d.addView(menuRow("🛡  Permissions", () -> { toggleDrawer(false); permissionsDialog(); }));
+        TextView versionFooter = new TextView(this);
+        String ver = "";
+        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) {}
+        versionFooter.setText("Dragon v" + ver + "  ·  I \uD83D\uDC95 Muse");
+        versionFooter.setTextSize(13);
+        versionFooter.setTextColor(muted);
+        versionFooter.setGravity(android.view.Gravity.CENTER);
+        versionFooter.setPadding(dp(8), dp(20), dp(8), dp(8));
+        d.addView(versionFooter);
         ScrollView drawerScroll = new ScrollView(this);
         drawerScroll.setBackgroundColor(dark ? Color.rgb(23, 23, 23) : Color.rgb(240, 238, 234));
         drawerScroll.addView(d);

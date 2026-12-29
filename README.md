@@ -19,4 +19,4 @@ export DRAGON_KS_PASS=... DRAGON_KEY_PASS=...
 bash build.sh
 ```
 
-All historical versions (APK + clean source where available) are in [Releases](https://github.com/midoroidmo/dragon-android/releases).
+Latest release is public; old versions are kept in a private archive.
