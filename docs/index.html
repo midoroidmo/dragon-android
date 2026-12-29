@@ -7,7 +7,27 @@ main{max-width:760px;margin:auto}h1{font-size:2.2em}a{color:#58a6ff}
 .btn{display:inline-block;background:#238636;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-size:1.15em;font-weight:bold}
 table{width:100%;border-collapse:collapse;margin-top:16px}td{border-bottom:1px solid #30363d;padding:8px}
 .card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:18px;margin:18px 0}</style></head>
-<body><main>
+<body><div id="gate" style="max-width:380px;margin:12vh auto;text-align:center">
+<h1>🐉 Dragon Android</h1>
+<p>اكتب الكود عشان تفتح الصفحة</p>
+<input id="code" type="password" inputmode="numeric" placeholder="الكود" style="width:100%;padding:14px;font-size:1.2em;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e6edf3;text-align:center;box-sizing:border-box">
+<p><button id="open" class="btn" style="border:0;cursor:pointer;width:100%">فتح</button></p>
+<p id="err" style="color:#f85149"></p></div>
+<script>
+const HASH="b6b40d06a4213d0c0d12e2e3381e16dc58e4446cfc5a14eaf1ce52bc6c276d53";
+async function tryOpen(){
+  const v=document.getElementById('code').value.trim();
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex===HASH){localStorage.setItem('dragon_gate','1');show();}
+  else document.getElementById('err').textContent='الكود غلط، جرّب تاني';
+}
+function show(){document.getElementById('gate').style.display='none';document.getElementById('content').style.display='block';}
+document.getElementById('open').onclick=tryOpen;
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen();});
+if(localStorage.getItem('dragon_gate')==='1')show();
+</script>
+<main id="content" style="display:none">
 <h1>🐉 Dragon Android</h1>
 <p>مساعد ذكاء اصطناعي شخصي على أندرويد + جسر تحكم في الجهاز (Dragon Bridge) عبر Tailscale، وسيرفر MCP مدمج بـ9 أدوات للتحكم في الموبايل.</p>
 <p><a class="btn" href="https://github.com/midoroidmo/dragon-android/releases/latest">⬇️ تنزيل أحدث نسخة</a></p>
