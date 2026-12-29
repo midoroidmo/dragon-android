@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#070b14;--bg2:#0d1424;--card:#101a2e;--line:#1e2c47;--txt:#e8eef9;--mut:#93a4c3;--acc:#4f8cff;--acc2:#8b5cf6;--grn:#22c55e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#1b2f5e 0,transparent 60%),radial-gradient(700px 400px at 0 20%,#2a1650 0,transparent 55%),var(--bg);color:var(--txt);line-height:1.9}
+body{min-height:100vh;background-attachment:fixed;margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#1b2f5e 0,transparent 60%),radial-gradient(700px 400px at 0 20%,#2a1650 0,transparent 55%),var(--bg);color:var(--txt);line-height:1.9}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1060px;margin:auto;padding:0 20px}
 nav{position:sticky;top:0;z-index:5;background:rgba(7,11,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -30,7 +30,9 @@ nav .links a{color:var(--mut);font-size:.95rem}nav .links a:hover{color:var(--tx
 section{padding:44px 0}
 h2{font-size:1.9rem;text-align:center;margin:0 0 8px}
 .lead{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
 .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-3px);border-color:var(--acc)}
 .card .ico{font-size:2rem}
@@ -70,17 +72,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;text-align:center;co
 const HASH="b6b40d06a4213d0c0d12e2e3381e16dc58e4446cfc5a14eaf1ce52bc6c276d53";
 async function tryOpen(){
   const v=document.getElementById('code').value.trim();
-  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
-  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(hex===HASH){localStorage.setItem('dragon_gate','1');show();}
-  else document.getElementById('err').textContent='الكود غلط، جرّب تاني';
+  try{
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+    const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex===HASH){try{localStorage.setItem('dragon_gate','1')}catch(e){} show();}
+    else document.getElementById('err').textContent='الكود غلط، جرّب تاني';
+  }catch(e){ document.getElementById('err').textContent='المتصفح منع التحقق، حدّث الصفحة وجرّب تاني'; }
 }
 function show(){document.getElementById('gate').style.display='none';document.getElementById('content').style.display='block';}
 document.getElementById('open').onclick=tryOpen;
 document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen();});
-if(localStorage.getItem('dragon_gate')==='1')show();
+try{if(localStorage.getItem('dragon_gate')==='1')show();}catch(e){}
 </script>
 
+<noscript><p style="text-align:center;padding:40px">فعّل JavaScript في المتصفح عشان الصفحة تفتح.</p></noscript>
 <div id="content" style="display:none">
 <nav><div class="wrap">
   <span class="logo">🐉 Dragon</span>
