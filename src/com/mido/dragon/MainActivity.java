@@ -2,6 +2,10 @@ package com.mido.dragon;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -310,6 +314,46 @@ public class MainActivity extends Activity {
             bridgeAnnounced = true;
             bubble(DragonBridgeServer.get(this).start(), false);
         }
+        checkUpdateQuiet();
+        if (getIntent() != null && getIntent().getBooleanExtra("open_update", false)) checkUpdates();
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent.getBooleanExtra("open_update", false)) checkUpdates();
+    }
+
+    private void checkUpdateQuiet() {
+        new Thread(() -> {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(
+                    "https://api.github.com/repos/midoroidmo/dragon-android/releases/latest").openConnection();
+                c.setRequestProperty("Accept", "application/vnd.github+json");
+                c.setRequestProperty("User-Agent", "Dragon-Android");
+                c.setConnectTimeout(15000); c.setReadTimeout(15000);
+                JSONObject rel = new JSONObject(readAll(c));
+                String tag = rel.optString("tag_name", "").replaceFirst("^v", "");
+                String current = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                if (tag.isEmpty() || compareVersions(tag, current) <= 0) return;
+                if (tag.equals(prefs.getString("update_notified", ""))) return;
+                prefs.edit().putString("update_notified", tag).apply();
+                NotificationManager nm = getSystemService(NotificationManager.class);
+                nm.createNotificationChannel(new NotificationChannel(
+                    "updates", "Dragon updates", NotificationManager.IMPORTANCE_DEFAULT));
+                Intent open = new Intent(this, MainActivity.class)
+                    .putExtra("open_update", true)
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                PendingIntent pi = PendingIntent.getActivity(this, 42, open,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                Notification n = new Notification.Builder(this, "updates")
+                    .setSmallIcon(getResources().getIdentifier("ic_launcher", "mipmap", getPackageName()))
+                    .setContentTitle("⬆ تحديث Dragon متاح")
+                    .setContentText("النسخة v" + tag + " جاهزة، دوس عشان تحدّث من جوه البرنامج")
+                    .setContentIntent(pi).setAutoCancel(true).build();
+                nm.notify(42, n);
+            } catch (Exception ignored) {}
+        }).start();
     }
 
     // ---------- side drawer ----------
