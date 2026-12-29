@@ -60,33 +60,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;text-align:center;co
 </head>
 <body>
 
-<div id="gate">
-  <div class="dragon">🐉</div>
-  <h1>Dragon Android</h1>
-  <p style="color:var(--mut)">اكتب الكود عشان تفتح الصفحة</p>
-  <input id="code" type="password" inputmode="numeric" placeholder="الكود" autocomplete="off">
-  <button id="open" class="btn btn-main">فتح</button>
-  <p id="err"></p>
-</div>
-<script>
-const HASH="b6b40d06a4213d0c0d12e2e3381e16dc58e4446cfc5a14eaf1ce52bc6c276d53";
-async function tryOpen(){
-  const v=document.getElementById('code').value.trim();
-  try{
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
-    const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-    if(hex===HASH){try{localStorage.setItem('dragon_gate','1')}catch(e){} show();}
-    else document.getElementById('err').textContent='الكود غلط، جرّب تاني';
-  }catch(e){ document.getElementById('err').textContent='المتصفح منع التحقق، حدّث الصفحة وجرّب تاني'; }
-}
-function show(){document.getElementById('gate').style.display='none';document.getElementById('content').style.display='block';}
-document.getElementById('open').onclick=tryOpen;
-document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen();});
-try{if(localStorage.getItem('dragon_gate')==='1')show();}catch(e){}
-</script>
 
-<noscript><p style="text-align:center;padding:40px">فعّل JavaScript في المتصفح عشان الصفحة تفتح.</p></noscript>
-<div id="content" style="display:none">
+<div id="content">
 <nav><div class="wrap">
   <span class="logo">🐉 Dragon</span>
   <span class="links">
