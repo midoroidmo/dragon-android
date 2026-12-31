@@ -6,6 +6,17 @@ Work this way from now on: update, comment, CHANGELOG.md, upload to GitHub
 (github.com/midoroidmo/dragon-android, latest release only public; older archived privately;
 midoroidmo-007/dragon-android kept as backup).
 
+## v0.39 (2026-12-31)
+- Shell-parity batch at Mido's word ("add everything Dragon is missing, closest
+  to being shell"): /device (battery/charging/screen/settings/volume/storage/
+  RAM/network), /settings read any global/system/secure key + curated screen/
+  power set, /settings-set for system keys (needs Modify-system-settings
+  grant), /apps, /launch, /open, /volume, /flashlight, /vibrate, /brightness,
+  /files + /file-read/write/delete, /permissions report, exec cwd/timeout/
+  stdin + PATH, MCP phone_device/phone_settings/phone_apps/phone_launch.
+  Still impossible for a normal app: writing global/secure settings (incl.
+  stay_on_while_plugged_in), dumpsys/pm shell-uid commands, root.
+
 ## v0.38 (2026-12-31)
 - KelivoIN 4 removed at Mido's word: its console registration is closed and
   the only key is Kelivo's built-in one, so the models could never run in

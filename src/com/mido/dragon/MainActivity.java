@@ -10,6 +10,7 @@
 // v0.37 Kelivo models (KelivoIN 4 + Sean AI 4, own key in Your keys - Kelivo's built-in key is
 // NOT copied) + updates back to midoroidmo/dragon-android (new repo had no push access);
 // v0.38 KelivoIN 4 removed (no public key, registration closed) - 51 models, Sean AI 4 kept.
+// v0.39 shell-parity bridge batch (device/settings/apps/files/launch/volume/etc).
 // NOTE: workspace copy may lag the phone/GitHub version - confirm current version before building.
 package com.mido.dragon;
 
