@@ -6,6 +6,11 @@ Work this way from now on: update, comment, CHANGELOG.md, upload to GitHub
 (github.com/midoroidmo/dragon-android, latest release only public; older archived privately;
 midoroidmo-007/dragon-android kept as backup).
 
+## v0.38 (2026-12-31)
+- KelivoIN 4 removed at Mido's word: its console registration is closed and
+  the only key is Kelivo's built-in one, so the models could never run in
+  Dragon. Sean AI 4 kept (own key in Your keys). 51 models total.
+
 ## v0.37 (2026-12-31)
 - Kelivo models: KelivoIN 4 (auto, Qwen3 8B, GLM-4 9B, Qwen3.5 4B via
   api.psycheas.top) + Sean AI 4 (DeepSeek V4 Pro, Gemini 3.1 Pro,

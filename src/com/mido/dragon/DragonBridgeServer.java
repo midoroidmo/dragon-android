@@ -2,7 +2,7 @@
 // Any allowed IP gets full phone shell via /exec - keep allowlist reviewed.
 // Changelog: v0.29 bind Tailscale (tun) interface, never carrier CGNAT; v0.30 MCP
 // Streamable HTTP POST /mcp + legacy SSE /sse+/message added; v0.35 header comments;
-// v0.37 Kelivo models + updates back to midoroidmo/dragon-android.
+// v0.37 Kelivo models + updates back to midoroidmo/dragon-android; v0.38 KelivoIN removed.
 package com.mido.dragon;
 
 import android.app.PendingIntent;
@@ -424,7 +424,7 @@ public class DragonBridgeServer {
                         : "2024-11-05";
                     result = new JSONObject().put("protocolVersion", pv)
                         .put("capabilities", new JSONObject().put("tools", new JSONObject()))
-                        .put("serverInfo", new JSONObject().put("name", "dragon-android").put("version", "0.37"));
+                        .put("serverInfo", new JSONObject().put("name", "dragon-android").put("version", "0.38"));
                     break;
                 }
                 case "ping": result = new JSONObject(); break;
