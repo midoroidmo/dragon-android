@@ -3,7 +3,18 @@
 Rule (Mido, 2026-12-30): every version adds a changelog line in the source header
 comment and in this file, so reviewers/other agents understand what changed and why.
 Work this way from now on: update, comment, CHANGELOG.md, upload to GitHub
-(github.com/midoroidmo-007/dragon-android, latest release only public; older archived privately).
+(github.com/midoroidmo/dragon-android, latest release only public; older archived privately;
+midoroidmo-007/dragon-android kept as backup).
+
+## v0.37 (2026-12-31)
+- Kelivo models: KelivoIN 4 (auto, Qwen3 8B, GLM-4 9B, Qwen3.5 4B via
+  api.psycheas.top) + Sean AI 4 (DeepSeek V4 Pro, Gemini 3.1 Pro,
+  DeepSeek V4.1 Flash, Rumeng Flash via speed.toter.me), 55 models total.
+  Own key in Your keys (key_kelivo / key_sean), stored on the phone only;
+  Kelivo's built-in key is NOT copied into Dragon.
+- Updates back to github.com/midoroidmo/dragon-android (the new
+  midoroidmo-007 repo had no push access from here; kept as backup, v0.36).
+  Page stays open with no code gate.
 
 ## v0.36 (2026-12-31)
 - Coarena free-key provider: 5 free models (GPT-6.2 Sol, GPT-6.1 Sol,

@@ -8,7 +8,7 @@ BT=$SDK/build-tools/34.0.0
 AJAR=$SDK/platforms/android-34/android.jar
 rm -rf build && mkdir -p build/classes build/dex
 $BT/aapt2 compile --dir res -o build/res.zip
-$BT/aapt2 link -o build/unsigned.apk -I $AJAR --manifest AndroidManifest.xml build/res.zip --min-sdk-version 29 --target-sdk-version 34 --version-code 36 --version-name 0.36
+$BT/aapt2 link -o build/unsigned.apk -I $AJAR --manifest AndroidManifest.xml build/res.zip --min-sdk-version 29 --target-sdk-version 34 --version-code 37 --version-name 0.37
 javac -encoding UTF-8 -source 17 -target 17 -cp $AJAR -d build/classes $(find src -name '*.java')
 $BT/d8 --lib $AJAR --output build/dex $(find build/classes -name '*.class')
 cd build && cp dex/classes.dex . && zip -q unsigned.apk classes.dex && cd ..

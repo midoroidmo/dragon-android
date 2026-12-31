@@ -6,7 +6,9 @@
 // v0.32 version footer; v0.33 in-app update download & install; v0.34 update notification;
 // v0.35 header comments + CHANGELOG.md rule (every version adds a changelog line here and in
 // CHANGELOG.md so reviewers/other agents understand what changed and why - Mido, 2026-12-30).
-// v0.36 Coarena free-key models (5 free models, key entered by Mido in Your keys, never in source).
+// v0.36 Coarena free-key models (5 free models, key entered by Mido in Your keys, never in source);
+// v0.37 Kelivo models (KelivoIN 4 + Sean AI 4, own key in Your keys - Kelivo's built-in key is
+// NOT copied) + updates back to midoroidmo/dragon-android (new repo had no push access).
 // NOTE: workspace copy may lag the phone/GitHub version - confirm current version before building.
 package com.mido.dragon;
 
@@ -98,7 +100,11 @@ public class MainActivity extends Activity {
         "Mistral Small (Mistral free key)", "Llama 3.3 70B (NVIDIA free key)",
         "GPT-6.2 Sol (Coarena free key)", "GPT-6.1 Sol (Coarena free key)",
         "GPT-6.1 Terra (Coarena free key)", "GPT-6 Luna (Coarena free key)",
-        "DeepSeek V4.1 Flash (Coarena free key)"};
+        "DeepSeek V4.1 Flash (Coarena free key)",
+        "DeepSeek V4 Pro (Sean AI key)", "Gemini 3.1 Pro (Sean AI key)",
+        "DeepSeek V4.1 Flash (Sean AI key)", "Rumeng Flash (Sean AI key)",
+        "KelivoIN Auto (Kelivo key)", "Qwen3 8B (KelivoIN key)",
+        "GLM-4 9B (KelivoIN key)", "Qwen3.5 4B (KelivoIN key)"};
     private static final String[] MODEL_IDS = {
         "kilo-auto/free", "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free", "openrouter/free",
@@ -113,7 +119,10 @@ public class MainActivity extends Activity {
         "llama-3.3-70b-versatile", "gemini-flash-latest", "openrouter/free",
         "llama-3.3-70b", "mistral-small-latest", "meta/llama-3.3-70b-instruct",
         "gpt-6-2-sol", "gpt-6-1-sol", "gpt-6-1-terra", "gpt-6-luna",
-        "deepseek-v4-1-flash-1017"};
+        "deepseek-v4-1-flash-1017",
+        "deepseek-v4-pro", "gemini-3.1-pro", "deepseek-v4.1-flash",
+        "\u5165\u68a6 Flash", "auto", "Qwen/Qwen3-8B",
+        "THUDM/GLM-4-9B-0414", "Qwen/Qwen3.5-4B"};
     private static final String[] MODEL_URLS = {
         KILO_URL, KILO_URL, KILO_URL, KILO_URL, KILO_URL, KILO_URL,
         "https://text.pollinations.ai/openai", OVH_URL, OVH_URL, OVH_URL,
@@ -138,7 +147,15 @@ public class MainActivity extends Activity {
         "https://coarena.ai/api/v1/chat/completions",
         "https://coarena.ai/api/v1/chat/completions",
         "https://coarena.ai/api/v1/chat/completions",
-        "https://coarena.ai/api/v1/chat/completions"};
+        "https://coarena.ai/api/v1/chat/completions",
+        "https://speed.toter.me/v1/chat/completions",
+        "https://speed.toter.me/v1/chat/completions",
+        "https://speed.toter.me/v1/chat/completions",
+        "https://speed.toter.me/v1/chat/completions",
+        "https://api.psycheas.top/v1/chat/completions",
+        "https://api.psycheas.top/v1/chat/completions",
+        "https://api.psycheas.top/v1/chat/completions",
+        "https://api.psycheas.top/v1/chat/completions"};
     // Per-model free-key pref ("" = no key needed) and where to get the free key.
     private static final String[] MODEL_KEY_PREFS = {
         "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
@@ -147,7 +164,9 @@ public class MainActivity extends Activity {
         "", "", "", "", "",
         "key_groq", "key_gemini", "key_openrouter", "key_cerebras",
         "key_mistral", "key_nvidia",
-        "key_coarena", "key_coarena", "key_coarena", "key_coarena", "key_coarena"};
+        "key_coarena", "key_coarena", "key_coarena", "key_coarena", "key_coarena",
+        "key_sean", "key_sean", "key_sean", "key_sean",
+        "key_kelivo", "key_kelivo", "key_kelivo", "key_kelivo"};
     private static final String[] MODEL_SIGNUP = {
         "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
         "", "", "", "", "", "", "", "", "",
@@ -157,7 +176,10 @@ public class MainActivity extends Activity {
         "openrouter.ai/keys", "cloud.cerebras.ai",
         "console.mistral.ai", "build.nvidia.com",
         "coarena.ai/account/api", "coarena.ai/account/api", "coarena.ai/account/api",
-        "coarena.ai/account/api", "coarena.ai/account/api"};
+        "coarena.ai/account/api", "coarena.ai/account/api",
+        "go.toter.me", "go.toter.me", "go.toter.me", "go.toter.me",
+        "kelivo.psycheas.top", "kelivo.psycheas.top",
+        "kelivo.psycheas.top", "kelivo.psycheas.top"};
     private static final String[] PERMISSIONS = {
         "android.permission.POST_NOTIFICATIONS", "android.permission.RECORD_AUDIO",
         "android.permission.CAMERA", "android.permission.READ_CONTACTS",
@@ -351,7 +373,7 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(
-                    "https://api.github.com/repos/midoroidmo-007/dragon-android/releases/latest").openConnection();
+                    "https://api.github.com/repos/midoroidmo/dragon-android/releases/latest").openConnection();
                 c.setRequestProperty("Accept", "application/vnd.github+json");
                 c.setRequestProperty("User-Agent", "Dragon-Android");
                 c.setConnectTimeout(15000); c.setReadTimeout(15000);
@@ -760,7 +782,7 @@ public class MainActivity extends Activity {
             String msg; String download = null;
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(
-                    "https://api.github.com/repos/midoroidmo-007/dragon-android/releases/latest").openConnection();
+                    "https://api.github.com/repos/midoroidmo/dragon-android/releases/latest").openConnection();
                 c.setRequestProperty("Accept", "application/vnd.github+json");
                 c.setRequestProperty("User-Agent", "Dragon-Android");
                 c.setConnectTimeout(15000); c.setReadTimeout(15000);
@@ -848,8 +870,8 @@ public class MainActivity extends Activity {
         return 0;
     }
 
-    // Selection: -1 = Auto, 0..46 = built-in models (shown as 1..47),
-    // MODEL_NAMES.length (47, shown as 48) = custom model from Your keys.
+    // Selection: -1 = Auto, 0..54 = built-in models (shown as 1..55),
+    // MODEL_NAMES.length (55, shown as 56) = custom model from Your keys.
     private int selectedIdx() {
         if (!prefs.getBoolean("model_sel_v26", false)
                 && !prefs.getString("custom_model", "").isEmpty())
@@ -863,9 +885,9 @@ public class MainActivity extends Activity {
     // Internal model indices sorted strongest first for the picker.
     // Display number = position in this list + 1; custom is always last.
     private static final int[] MODEL_RANK = {
-        42, 43, 44, 45, 46, 1, 10, 11, 8, 37, 38, 21, 36, 39, 41, 15, 28, 13, 33, 32, 20,
+        42, 43, 44, 45, 46, 47, 48, 1, 10, 11, 8, 37, 38, 21, 36, 39, 41, 15, 28, 13, 33, 32, 20,
         19, 18, 12, 9, 17, 16, 40, 7, 34, 3, 0, 25, 26, 27, 31, 29,
-        6, 22, 35, 2, 14, 30, 4, 23, 5, 24};
+        6, 22, 35, 2, 14, 30, 4, 23, 5, 24, 49, 50, 51, 52, 53, 54};
 
     private int displayNum(int idx) {
         for (int i = 0; i < MODEL_RANK.length; i++)
@@ -940,7 +962,9 @@ public class MainActivity extends Activity {
             {"key_cerebras", "Cerebras free key", "cloud.cerebras.ai"},
             {"key_mistral", "Mistral free key", "console.mistral.ai"},
             {"key_nvidia", "NVIDIA free key", "build.nvidia.com"},
-            {"key_coarena", "Coarena free key", "coarena.ai/account/api"}};
+            {"key_coarena", "Coarena free key", "coarena.ai/account/api"},
+            {"key_sean", "Sean AI free key", "go.toter.me"},
+            {"key_kelivo", "KelivoIN free key", "kelivo.psycheas.top"}};
         EditText[] provFields = new EditText[provs.length];
         for (int i = 0; i < provs.length; i++) {
             provFields[i] = field(provs[i][1], prefs.getString(provs[i][0], ""));
