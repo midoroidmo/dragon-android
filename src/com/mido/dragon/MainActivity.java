@@ -6,6 +6,7 @@
 // v0.32 version footer; v0.33 in-app update download & install; v0.34 update notification;
 // v0.35 header comments + CHANGELOG.md rule (every version adds a changelog line here and in
 // CHANGELOG.md so reviewers/other agents understand what changed and why - Mido, 2026-12-30).
+// v0.36 Coarena free-key models (5 free models, key entered by Mido in Your keys, never in source).
 // NOTE: workspace copy may lag the phone/GitHub version - confirm current version before building.
 package com.mido.dragon;
 
@@ -94,7 +95,10 @@ public class MainActivity extends Activity {
         "Mistral Nemo (LLM7 free, no key)",
         "Llama 3.3 70B (Groq free key)", "Gemini Flash (Google free key)",
         "OpenRouter Free Router (free key)", "Llama 3.3 70B (Cerebras free key)",
-        "Mistral Small (Mistral free key)", "Llama 3.3 70B (NVIDIA free key)"};
+        "Mistral Small (Mistral free key)", "Llama 3.3 70B (NVIDIA free key)",
+        "GPT-6.2 Sol (Coarena free key)", "GPT-6.1 Sol (Coarena free key)",
+        "GPT-6.1 Terra (Coarena free key)", "GPT-6 Luna (Coarena free key)",
+        "DeepSeek V4.1 Flash (Coarena free key)"};
     private static final String[] MODEL_IDS = {
         "kilo-auto/free", "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free", "openrouter/free",
@@ -107,7 +111,9 @@ public class MainActivity extends Activity {
         "recursive/flint-v1.1:free", "nvidia/nemotron-3.5-super-vl:free",
         "gemma4:31b", "gpt-oss:20b", "mistral-Nemo-Instruct-2407",
         "llama-3.3-70b-versatile", "gemini-flash-latest", "openrouter/free",
-        "llama-3.3-70b", "mistral-small-latest", "meta/llama-3.3-70b-instruct"};
+        "llama-3.3-70b", "mistral-small-latest", "meta/llama-3.3-70b-instruct",
+        "gpt-6-2-sol", "gpt-6-1-sol", "gpt-6-1-terra", "gpt-6-luna",
+        "deepseek-v4-1-flash-1017"};
     private static final String[] MODEL_URLS = {
         KILO_URL, KILO_URL, KILO_URL, KILO_URL, KILO_URL, KILO_URL,
         "https://text.pollinations.ai/openai", OVH_URL, OVH_URL, OVH_URL,
@@ -127,7 +133,12 @@ public class MainActivity extends Activity {
         "https://openrouter.ai/api/v1/chat/completions",
         "https://api.cerebras.ai/v1/chat/completions",
         "https://api.mistral.ai/v1/chat/completions",
-        "https://integrate.api.nvidia.com/v1/chat/completions"};
+        "https://integrate.api.nvidia.com/v1/chat/completions",
+        "https://coarena.ai/api/v1/chat/completions",
+        "https://coarena.ai/api/v1/chat/completions",
+        "https://coarena.ai/api/v1/chat/completions",
+        "https://coarena.ai/api/v1/chat/completions",
+        "https://coarena.ai/api/v1/chat/completions"};
     // Per-model free-key pref ("" = no key needed) and where to get the free key.
     private static final String[] MODEL_KEY_PREFS = {
         "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
@@ -135,7 +146,8 @@ public class MainActivity extends Activity {
         "", "", "", "", "", "",
         "", "", "", "", "",
         "key_groq", "key_gemini", "key_openrouter", "key_cerebras",
-        "key_mistral", "key_nvidia"};
+        "key_mistral", "key_nvidia",
+        "key_coarena", "key_coarena", "key_coarena", "key_coarena", "key_coarena"};
     private static final String[] MODEL_SIGNUP = {
         "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
         "", "", "", "", "", "", "", "", "",
@@ -143,7 +155,9 @@ public class MainActivity extends Activity {
         "", "", "", "", "",
         "console.groq.com/keys", "aistudio.google.com/apikey",
         "openrouter.ai/keys", "cloud.cerebras.ai",
-        "console.mistral.ai", "build.nvidia.com"};
+        "console.mistral.ai", "build.nvidia.com",
+        "coarena.ai/account/api", "coarena.ai/account/api", "coarena.ai/account/api",
+        "coarena.ai/account/api", "coarena.ai/account/api"};
     private static final String[] PERMISSIONS = {
         "android.permission.POST_NOTIFICATIONS", "android.permission.RECORD_AUDIO",
         "android.permission.CAMERA", "android.permission.READ_CONTACTS",
@@ -337,7 +351,7 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(
-                    "https://api.github.com/repos/midoroidmo/dragon-android/releases/latest").openConnection();
+                    "https://api.github.com/repos/midoroidmo-007/dragon-android/releases/latest").openConnection();
                 c.setRequestProperty("Accept", "application/vnd.github+json");
                 c.setRequestProperty("User-Agent", "Dragon-Android");
                 c.setConnectTimeout(15000); c.setReadTimeout(15000);
@@ -746,7 +760,7 @@ public class MainActivity extends Activity {
             String msg; String download = null;
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(
-                    "https://api.github.com/repos/midoroidmo/dragon-android/releases/latest").openConnection();
+                    "https://api.github.com/repos/midoroidmo-007/dragon-android/releases/latest").openConnection();
                 c.setRequestProperty("Accept", "application/vnd.github+json");
                 c.setRequestProperty("User-Agent", "Dragon-Android");
                 c.setConnectTimeout(15000); c.setReadTimeout(15000);
@@ -834,8 +848,8 @@ public class MainActivity extends Activity {
         return 0;
     }
 
-    // Selection: -1 = Auto, 0..41 = built-in models (shown as 1..42),
-    // MODEL_NAMES.length (42, shown as 43) = custom model from Your keys.
+    // Selection: -1 = Auto, 0..46 = built-in models (shown as 1..47),
+    // MODEL_NAMES.length (47, shown as 48) = custom model from Your keys.
     private int selectedIdx() {
         if (!prefs.getBoolean("model_sel_v26", false)
                 && !prefs.getString("custom_model", "").isEmpty())
@@ -849,7 +863,7 @@ public class MainActivity extends Activity {
     // Internal model indices sorted strongest first for the picker.
     // Display number = position in this list + 1; custom is always last.
     private static final int[] MODEL_RANK = {
-        1, 10, 11, 8, 37, 38, 21, 36, 39, 41, 15, 28, 13, 33, 32, 20,
+        42, 43, 44, 45, 46, 1, 10, 11, 8, 37, 38, 21, 36, 39, 41, 15, 28, 13, 33, 32, 20,
         19, 18, 12, 9, 17, 16, 40, 7, 34, 3, 0, 25, 26, 27, 31, 29,
         6, 22, 35, 2, 14, 30, 4, 23, 5, 24};
 
@@ -925,7 +939,8 @@ public class MainActivity extends Activity {
             {"key_openrouter", "OpenRouter free key", "openrouter.ai/keys"},
             {"key_cerebras", "Cerebras free key", "cloud.cerebras.ai"},
             {"key_mistral", "Mistral free key", "console.mistral.ai"},
-            {"key_nvidia", "NVIDIA free key", "build.nvidia.com"}};
+            {"key_nvidia", "NVIDIA free key", "build.nvidia.com"},
+            {"key_coarena", "Coarena free key", "coarena.ai/account/api"}};
         EditText[] provFields = new EditText[provs.length];
         for (int i = 0; i < provs.length; i++) {
             provFields[i] = field(provs[i][1], prefs.getString(provs[i][0], ""));
@@ -1640,17 +1655,17 @@ public class MainActivity extends Activity {
         String t = text == null ? "" : text.toLowerCase(Locale.ROOT);
         int[] chain;
         if (t.matches("(?s).*(code|coding|bug|error|exception|script|python|java|javascript|android|compile|function|class |api|sql|html|css|\u0643\u0648\u062f|\u0628\u0631\u0645\u062c\u0629|\u0633\u0643\u0631\u064a\u0628\u062a|\u062e\u0637\u0623|\u062a\u0635\u0644\u064a\u062d).*"))
-            chain = new int[]{10, 11, 1, 27};          // Qwen397, DeepSeek, Nemotron Ultra, Free Coding
+            chain = new int[]{42, 10, 11, 1, 27};          // Qwen397, DeepSeek, Nemotron Ultra, Free Coding
         else if (t.matches("(?s).*(image|photo|screenshot|picture|vision|\u0635\u0648\u0631\u0629|\u0633\u0643\u0631\u064a\u0646|\u0634\u0648\u0641 \u0627\u0644\u0635\u0648\u0631\u0629).*"))
-            chain = new int[]{21, 32, 20, 10};         // Qwen2.5 VL72, Nemotron Super VL, Qwen3 VL, Qwen397
+            chain = new int[]{42, 21, 32, 20, 10};         // Qwen2.5 VL72, Nemotron Super VL, Qwen3 VL, Qwen397
         else if (t.matches("(?s).*(translate|translation|\u062a\u0631\u062c\u0645|\u062a\u0631\u062c\u0645\u0629).*"))
-            chain = new int[]{15, 10, 1, 40};          // Llama70 OVH, Qwen397, Nemotron Ultra, Mistral key
+            chain = new int[]{42, 15, 10, 1, 40};          // Llama70 OVH, Qwen397, Nemotron Ultra, Mistral key
         else if (t.matches("(?s).*(math|calculate|equation|proof|logic|\u0631\u064a\u0627\u0636\u064a\u0627\u062a|\u062d\u0633\u0627\u0628|\u0645\u0639\u0627\u062f\u0644\u0629|\u0645\u0646\u0637\u0642).*"))
-            chain = new int[]{8, 10, 1, 28};           // GPT-OSS 120, Qwen397, Nemotron Ultra, DeepSeek R1
+            chain = new int[]{42, 8, 10, 1, 28};           // GPT-OSS 120, Qwen397, Nemotron Ultra, DeepSeek R1
         else if (text != null && text.length() > 600)
-            chain = new int[]{10, 1, 8, 0};            // long: Qwen397, Nemotron Ultra, GPT-OSS 120, Kilo Auto
+            chain = new int[]{42, 10, 1, 8, 0};            // long: Qwen397, Nemotron Ultra, GPT-OSS 120, Kilo Auto
         else
-            chain = new int[]{1, 10, 25, 0};           // general: Nemotron Ultra, Qwen397, JarvisClaw, Kilo Auto
+            chain = new int[]{42, 1, 10, 25, 0};           // general: Nemotron Ultra, Qwen397, JarvisClaw, Kilo Auto
         java.util.ArrayList<Integer> out = new java.util.ArrayList<>();
         for (int idx : chain) {
             String kp = MODEL_KEY_PREFS[idx];
@@ -1696,7 +1711,7 @@ public class MainActivity extends Activity {
     private String callModelIdx(int idx, JSONArray messages, int readTimeoutMs)
             throws Exception {
         String url, model, key;
-        if (idx >= MODEL_NAMES.length) {               // custom #43
+        if (idx >= MODEL_NAMES.length) {               // custom model
             String base = prefs.getString("base_url", "");
             url = base.isEmpty() ? KILO_URL
                 : (base.endsWith("/") ? base + "chat/completions"

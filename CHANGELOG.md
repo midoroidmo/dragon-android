@@ -3,7 +3,18 @@
 Rule (Mido, 2026-12-30): every version adds a changelog line in the source header
 comment and in this file, so reviewers/other agents understand what changed and why.
 Work this way from now on: update, comment, CHANGELOG.md, upload to GitHub
-(github.com/midoroidmo/dragon-android, latest release only public; older archived privately).
+(github.com/midoroidmo-007/dragon-android, latest release only public; older archived privately).
+
+## v0.36 (2026-12-31)
+- Coarena free-key provider: 5 free models (GPT-6.2 Sol, GPT-6.1 Sol,
+  GPT-6.1 Terra, GPT-6 Luna, DeepSeek V4.1 Flash) at the top of the picker
+  and first in every Auto chain when a key is saved. The key is entered by
+  Mido in Your keys and stored on the phone only, never in source.
+- Repo moved to github.com/midoroidmo-007/dragon-android (the old
+  midoroidmo account login was not available); in-app update check now
+  points at the new repo, so install v0.36 manually once.
+- Note: Coarena stores every request/response and may use them in licensed
+  datasets, so do not send private material to Coarena models.
 
 ## v0.35 (2026-12-30)
 - Header comments in MainActivity.java and DragonBridgeServer.java (what it is,
